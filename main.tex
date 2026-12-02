@@ -1,0 +1,143 @@
+% !TeX program = xelatex
+% 编译入口：latexmk -xelatex main.tex
+% 学位类型：professional（专业硕士）、academic（学术硕士）、doctoral（博士）。
+\documentclass[professional]{hebutthesis}
+
+\hebutsetup{
+  title                 = {试验数据分析与结果复现},
+  % 如需手动断行，可填 title-print = {标题第一行\\标题第二行}。
+  title-en              = {Experimental Data Analysis and Reproducibility},
+  author                = {研究生姓名},
+  author-en             = {Student Name},
+  student-id            = {000000000000},
+  student-category      = {全日制},
+  college               = {学院名称},
+  discipline            = {工学},
+  major                 = {学科专业名称},
+  major-en              = {Software Engineering},
+  professional-category = {电子信息},
+  professional-field    = {软件工程},
+  supervisor            = {导师姓名},
+  supervisor-title      = {教授},
+  supervisor-en         = {Supervisor Name},
+  date-cover            = {二〇二六年十二月},
+  date-cn               = {2026年12月},
+  date-en               = {December 2026},
+  % 无资助项目时留空。请按学校要求同时填写中英文项目名称及编号。
+  funding-cn            = {},
+  funding-en            = {},
+  % 定稿时填写亲笔签字的声明与授权、答辩委员会决议书的 PDF 文件名。
+  % declaration-pdf     = {declaration-signed.pdf},
+  % decision-pdf        = {defense-decision.pdf},
+}
+
+\begin{document}
+\makehebutfrontpages
+
+% 正式中文摘要为 800–1000 字，原则上不超过一页。
+% 中英文摘要内容对应，关键词 3–8 个，中文和英文分别使用对应的分号。
+\hebutabstract{试验数据；数据分析；结果复现}{
+  试验结果的复现需要明确记录数据来源、处理方法和计算条件。本示例以一组模拟观测数据演示结果整理过程，按批次保存原始记录，并用算术平均值汇总各批次的观测量。同一批次的输入和计算步骤保持一致时，可以由原始记录重新得到表格中的数值。
+
+  这一示例说明，保存原始数据和处理说明可以为核查计算结果提供依据。
+}
+
+\hebutabstracten{experimental data; data analysis; reproducibility}{
+  Reproducing experimental results requires a record of the data sources, analysis methods, and computational conditions. This example uses simulated measurements to illustrate how results are organized. Raw observations are stored by batch and summarized using arithmetic means. Given the same inputs and calculation steps, the values in the results table can be regenerated from the original records.
+
+  The example illustrates how preserving raw data and documenting the analysis allows the reported calculations to be checked.
+}
+
+\tableofcontents
+
+% 图表较少时可删除清单。注释表仅在需要集中说明术语或符号时保留。
+\hebutlistoffiguresandtables
+\begin{hebutsymbols}
+  \item[$x_i$] 第 \(i\) 次观测值
+  \item[$\bar{x}$] 同一批次观测值的算术平均值
+  \item[$n$] 同一批次内的观测次数
+\end{hebutsymbols}
+
+\mainmatter
+
+\chapter{绪论}
+\section{研究背景}
+复现试验结果需要保留原始记录，并说明从原始记录到图表的计算过程\cite{sandve2013}。研究项目可以按用途组织数据、分析程序与输出文件，并为各文件提供说明\cite{wilson2017}。关于研究质量的讨论也区分了使用同一数据进行计算复现与使用新数据进行独立重复研究\cite{nasem2019}。计算笔记本可将数据处理步骤、代码与结果同时呈现\cite{rule2019}。
+
+\subsection{研究范围}
+本文以模拟数据说明批次汇总的排版和计算过程。示例中的复现指从同一批次的原始观测重新生成汇总结果\footnote{此处的观测值为排版示例所用的模拟数据。}。
+
+\subsubsection{数据记录}
+每条记录包括批次编号、测量值和计量单位。数据分析前保存原始记录副本，并将数据清理步骤写入处理说明。已有文献分别从过程记录、项目组织和研究报告角度讨论了这些做法\cite{sandve2013,wilson2017,nasem2019,rule2019}。
+
+\chapter{分析过程与结论}
+\section{数据处理与计算}
+试验数据的处理流程如图~\ref{fig:workflow} 所示。同一批次的 \(n\) 次观测按式~\eqref{eq:mean} 汇总。
+
+\begin{figure}[htbp]
+  \centering
+  % 可将下方示意图替换为 \includegraphics[width=.8\linewidth]{figures/workflow.pdf}。
+  {\zihao{5}
+    \fbox{\strut 原始记录}\quad\(\longrightarrow\)\quad
+    \fbox{\strut 数据核对}\quad\(\longrightarrow\)\quad
+    \fbox{\strut 结果汇总}\par
+  }
+  \hebutcaption[试验数据处理流程]{试验数据处理流程}{Workflow for processing experimental data}
+  \label{fig:workflow}
+\end{figure}
+
+\begin{equation}
+  \bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i .
+  \label{eq:mean}
+\end{equation}
+
+各批次的观测次数与平均值如表~\ref{tab:summary} 所示\footnote{表内计量单位统一在列标题中标明。}。
+
+\begin{table}[htbp]
+  \centering
+  \hebutcaption{各批次的观测次数和平均值}{Number of observations and mean by batch}
+  \label{tab:summary}
+  {\zihao{5}
+  \begin{tabular}{lrr}
+    \toprule
+    批次 & 观测次数 & 平均值（mm） \\
+    \midrule
+    第一批 & 4 & 12.30 \\
+    第二批 & 5 & 12.55 \\
+    第三批 & 4 & 12.43 \\
+    \bottomrule
+  \end{tabular}\par
+  }
+\end{table}
+
+\section{结论}
+示例按批次保存观测值、记录计算式并生成汇总表。从同一份模拟记录重新计算时，可按给定步骤得到相同的汇总结果。附录给出了汇总前检查观测量的补充示例。
+
+\bibliography{references}
+
+% 没有附录时，删除从 \appendix 起至科研成果之前的内容。
+\appendix
+\chapter{观测量的补充计算}
+观测值的最大值与最小值之差可用作核查数据范围的指标，如式~\eqref{eq:range} 所示。
+\begin{equation}
+  R = \max_{1\le i\le n} x_i - \min_{1\le i\le n} x_i .
+  \label{eq:range}
+\end{equation}
+核查时应记录原始数据的位置以及产生各结果的步骤\hebutappendixcite{app-notebook}。
+
+\begin{hebutappendixreferences}
+  \hebutappendixbibitem{app-notebook}
+  Schnell S. Ten simple rules for a computational biologist's laboratory notebook[J].
+  PLOS Computational Biology, 2015, 11(9): e1004385.
+\end{hebutappendixreferences}
+
+\begin{hebutpublications}
+  \hebutpublicationcategory{学术论文}
+  % 按参考文献格式列出全部作者，使用 \# 标注共同第一作者，使用 * 标注通讯作者。
+  \noindent [1]\ 作者甲, 作者乙. 论文题名[J]. 刊名, 年份, 卷(期): 起止页码.
+\end{hebutpublications}
+
+\begin{hebutacknowledgments}
+感谢指导教师在选题、试验安排和论文写作中给予的指导，感谢同学协助核查数据记录。
+\end{hebutacknowledgments}
+\end{document}

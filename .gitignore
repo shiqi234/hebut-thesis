@@ -1,0 +1,28 @@
+# 本地 LaTeX 生成物
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.lot
+*.lof
+*.out
+*.synctex.gz
+*.toc
+*.xdv
+*-BSTcontrol.bib
+/build/
+
+# 个人写作材料、签字扫描件、官方封面与本地字体
+*.pdf
+*.doc
+*.docx
+*.ttf
+*.otf
+*.ttc
+/local/
+/assets/cover-*
+/assets/declaration.tex
+
+.DS_Store
