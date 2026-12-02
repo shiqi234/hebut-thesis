@@ -58,4 +58,4 @@ macOS 版本的 Microsoft Word 存在时，模板可以从应用中读取宋体�
 
 本项目原创模板源码、示例和说明文档使用 [MIT 许可证](LICENSE)。学校统一封面及正式表格从学校网站获取，相关权利归其各自权利人。
 
-随附的 gbt7714 v3.1.2 采用 LPPL 1.3c 或后续版本。脚注逐页编号使用 bigfoot 的 perpage，采用 GPL-2.0 或后续版本。相关源码及许可信息见 [third-party](third-party) 目录。 [gbt7714](https://ctan.org/pkg/gbt7714) · [bigfoot](https://ctan.org/pkg/bigfoot)
+随附的 gbt7714 v3.1.2 采用 LPPL 1.3c 或后续版本。脚注逐页编号使用 bigfoot 的 perpage，采用 GPL-2.0 或后续版本。相关源码及许可信息见 [第三方依赖说明](THIRD-PARTY.md)。 [gbt7714](https://ctan.org/pkg/gbt7714) · [bigfoot](https://ctan.org/pkg/bigfoot)
