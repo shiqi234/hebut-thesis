@@ -2,9 +2,19 @@
 
 适用于河北工业大学博士、学术硕士和专业硕士论文。排版依据研究生院 2024 年 9 月版《研究生学位论文写作指南》。本项目由同学维护，提交材料以研究生院和学院通知为准。 [河北工业大学研究生院发布页](https://yjs.hebut.edu.cn/xwgz/glwj3/xfwj/38471bdf947b4049b1ae3f4f1abf7748.htm)
 
+**v1.1.0** 已加入 AI 工具使用情况报备表。终稿顺序为原创性声明与版权授权说明 → AI 报备表 → 答辩委员会决议。 [研究生院学位授予工作通知](https://yjs.hebut.edu.cn/xwgz/tzgg2/e4805ef4b0b4423dbbc31f6d1cfd34a1.htm)
+
+## Overleaf
+
+1. 下载轻量 ZIP。在 Overleaf 选择 **New Project → Upload Project**，上传 ZIP。包内只有模板源码、示例和依赖文件，文件放在 ZIP 根目录。 [下载 Overleaf 轻量包](https://github.com/shiqi234/hebut-thesis/releases/download/v1.1.0/hebut-thesis-overleaf.zip)
+2. 在项目设置中把 **Compiler** 改为 **XeLaTeX**，**Main document** 选 **main.tex**，TeX Live 选可用的较新版本。首次试编先用示例数据。 [Overleaf 上传项目说明](https://docs.overleaf.com/managing-projects-and-files/uploading-a-project) · [编译器设置](https://docs.overleaf.com/getting-started/recompiling-your-project/selecting-a-tex-live-version-and-latex-compiler)
+3. 若显示 **Compile timeout**，先选择 **Stop on first error** 找到首个错误，必要时用 **Recompile from scratch** 清理旧缓存。加入大图或扫描件后若超时，可用 **Fast [draft]** 排查图像处理，或使用模板选项 `draftfront`，例如 `\documentclass[professional,draftfront]{hebutthesis}`。此选项使用文字封面与前置材料占位页，即使已经填入扫描件路径。 [Overleaf 超时排查](https://docs.overleaf.com/troubleshooting-and-support/fixing-and-preventing-compile-timeouts)
+
+如果错误发生在上传阶段，请确认上传的是轻量源码 ZIP。彩色封面、正文大图、签字扫描件和本机字体可以最后加入本地项目。终稿编译前去掉 `draftfront`、恢复 Normal 编译，并逐页检查前置材料和字体。 [Overleaf 套餐和文件限制](https://docs.overleaf.com/getting-started/free-and-premium-plans/plan-limits)
+
 ## 编译和填写
 
-从 GitHub 下载 ZIP 并解压，在项目目录运行下列命令。模板使用 XeLaTeX 和 BibTeX，在 TeX Live 2026 上验证。Overleaf 可从 ZIP 新建项目，将主文档设为 main.tex、编译器设为 XeLaTeX，并选择较新的 TeX Live 版本。
+本地解压源码后，在项目目录运行下列命令。模板使用 XeLaTeX 和 BibTeX。
 
 ```sh
 latexmk -xelatex main.tex
@@ -19,7 +29,9 @@ macOS 版本的 Microsoft Word 存在时，模板可以从应用中读取宋体�
 
 ## 归档和打印
 
-- 将亲笔签字的原创性声明和版权授权说明、学位论文答辩委员会决议书分别保存为 PDF。填写 `declaration-pdf` 和 `decision-pdf` 后会插入扫描件的所有页，每页配无页码的空白背面。留空时显示占位页。正式表格和答辩材料由研究生院及各学院提供。 [研究生院学位工作表格下载](https://yjs.hebut.edu.cn/xwgz/bgxz/xwsq/index.htm)
+- 博士、学术硕士和专业硕士终稿都应填写附件 6。表内有“是／否”选项，由研究生和导师亲笔签字。将声明与授权、AI 报备表、专家签字的答辩决议分别保存为 PDF。 [研究生院通知](https://yjs.hebut.edu.cn/xwgz/tzgg2/e4805ef4b0b4423dbbc31f6d1cfd34a1.htm) · [附件 6（Word）](https://yjs.hebut.edu.cn/docs/2026-12/5a4bace2cde64a7290e1dbfc914b5319.docx) · [学校表格下载](https://yjs.hebut.edu.cn/xwgz/bgxz/xwsq/index.htm)
+- 在 `\hebutsetup` 中依次填写 `declaration-pdf`、`ai-disclosure-pdf`、`decision-pdf`。路径相对于主文件，例如 `ai-disclosure-pdf = {local/ai-disclosure-signed.pdf}`。模板逐页插入并留无页码空白背面，空路径显示占位页。已有项目可替换 `hebutthesis.cls`，然后在自己的主文件中添加新字段。
+- 学校通知要求备案时分别提交完整 PDF 和 Word 文件。LaTeX 模板生成 PDF，Word 版请按学院要求另行准备。 [研究生院通知](https://yjs.hebut.edu.cn/xwgz/tzgg2/e4805ef4b0b4423dbbc31f6d1cfd34a1.htm)
 - 中英文题名页采用同样的单面安排。中文摘要起双面编排，前置部分使用大写罗马数字，正文起用 `-1-` 格式并加奇偶页眉。各部分默认从奇数页开始。
 - 模板默认生成纯文字预览封面。正式装订请从学校下载对应类别的统一封面展开图，并按实测厚度排书脊。书脊的题名与作者采用仿宋四号，`\hebutspine` 可生成旋转文字。若印厂另制封面，可给文档类加 `nocover` 选项，从中文题名页开始输出。 [学校统一封面下载页](https://yjs.hebut.edu.cn/xwgz/glwj3/xfwj/38471bdf947b4049b1ae3f4f1abf7748.htm)
 

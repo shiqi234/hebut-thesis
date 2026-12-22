@@ -1,6 +1,7 @@
 % !TeX program = xelatex
 % 编译入口：latexmk -xelatex main.tex
 % 学位类型：professional（专业硕士）、academic（学术硕士）、doctoral（博士）。
+% 前置页草稿：可加 draftfront，临时使用文字封面和扫描件占位页。
 \documentclass[professional]{hebutthesis}
 
 \hebutsetup{
@@ -26,9 +27,10 @@
   % 无资助项目时留空。请按学校要求同时填写中英文项目名称及编号。
   funding-cn            = {},
   funding-en            = {},
-  % 定稿时填写亲笔签字的声明与授权、答辩委员会决议书的 PDF 文件名。
-  % declaration-pdf     = {declaration-signed.pdf},
-  % decision-pdf        = {defense-decision.pdf},
+  % 终稿按以下顺序插入签字材料，文件路径相对于 main.tex。
+  % declaration-pdf     = {local/declaration-signed.pdf},
+  % ai-disclosure-pdf   = {local/ai-disclosure-signed.pdf}, % 研究生院通知附件 6
+  % decision-pdf        = {local/defense-decision.pdf},
 }
 
 \begin{document}

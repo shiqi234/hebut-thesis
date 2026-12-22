@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}[2021-06-01]
-\ProvidesClass{hebutthesis}[2026/12/02 Hebei University of Technology thesis]
+\ProvidesClass{hebutthesis}[2026/12/22 v1.1.0 Hebei University of Technology thesis]
 \RequirePackage{iftex}
 \RequireXeTeX
 
@@ -9,6 +9,7 @@
 \def\hb@degreeen{The Master Degree in}
 \newif\ifhb@professional
 \newif\ifhb@cover
+\newif\ifhb@draftfront
 \hb@covertrue
 \DeclareOption{academic}{\def\hb@type{academic}}
 \DeclareOption{professional}{\def\hb@type{professional}\hb@professionaltrue}
@@ -17,8 +18,9 @@
   \def\hb@submissionen{Dissertation Submitted to}%
   \def\hb@degreeen{The Doctor Degree in}}
 \DeclareOption{nocover}{\hb@coverfalse}
+\DeclareOption{draftfront}{\hb@draftfronttrue}
 \DeclareOption*{\ClassError{hebutthesis}{Unknown option \CurrentOption}{%
-  Choose academic, professional or doctoral; nocover is optional.}}
+  Choose academic, professional or doctoral; nocover and draftfront are optional.}}
 \ProcessOptions\relax
 \LoadClass[a4paper,twoside,openright,UTF8,fontset=none]{ctexbook}
 
@@ -141,7 +143,8 @@
   {title,title-print,title-en,author,author-en,student-id,student-category,college,
    discipline,major,major-en,professional-category,professional-field,
    supervisor,supervisor-title,supervisor-en,co-supervisor,co-supervisor-title,
-   date-cover,date-cn,date-en,funding-cn,funding-en,declaration-pdf,decision-pdf}
+   date-cover,date-cn,date-en,funding-cn,funding-en,
+   declaration-pdf,ai-disclosure-pdf,decision-pdf}
   {
     \tl_new:c {g_hb_#1_tl}
     \keys_define:nn {hebut} {#1 .tl_gset:c = {g_hb_#1_tl}}
@@ -250,7 +253,11 @@
   \expanded{\noexpand\hb@covervalue{#1}{#2}{\noexpand\hb@smallfour}{#3}}%
 }
 \newcommand\hb@coverpage{%
-  \IfFileExists{assets/cover-\hb@type.pdf}{\hb@artcover}{\hb@plaincover}%
+  \ifhb@draftfront
+    \hb@plaincover
+  \else
+    \IfFileExists{assets/cover-\hb@type.pdf}{\hb@artcover}{\hb@plaincover}%
+  \fi
   \hb@endsheet
 }
 \newcommand\hb@plaincover{%
@@ -349,10 +356,14 @@
   \nobreak\vspace{20bp}%
 }
 \newcommand\hb@scanorsheet[2]{%
-  \hbifdataempty{#1}{#2\hb@endsheet}{%
-    \IfFileExists{\hbdata{#1}}{\hbscans{\hbdata{#1}}}{%
-      \ClassError{hebutthesis}{Scan file '\hbdata{#1}' not found}{%
-        Correct the file path in the #1 key, or leave it empty for a placeholder.}}}%
+  \ifhb@draftfront
+    #2\hb@endsheet
+  \else
+    \hbifdataempty{#1}{#2\hb@endsheet}{%
+      \IfFileExists{\hbdata{#1}}{\hbscans{\hbdata{#1}}}{%
+        \ClassError{hebutthesis}{Scan file '\hbdata{#1}' not found}{%
+          Correct the file path in the #1 key, or leave it empty for a placeholder.}}}%
+  \fi
 }
 \NewDocumentCommand\makehebutfrontpages{}{%
   \clearpage
@@ -362,8 +373,15 @@
   \hb@titlepagecn
   \hb@titlepageen
   \hb@scanorsheet{declaration-pdf}{%
-    \hebutdeclarationheading{原创性声明与学位论文版权使用授权说明}%
-    \noindent 此页为排版占位。请从研究生院下载并亲笔签署正式表格，将扫描件的 PDF 路径填入 declaration-pdf。\par}%
+    \IfFileExists{assets/declaration.tex}{%
+      {\songti\fontsize{12bp}{20bp}\selectfont\input{assets/declaration.tex}\par}%
+    }{%
+      \hebutdeclarationheading{原创性声明与学位论文版权使用授权说明}%
+      \noindent 此页为排版占位。请从研究生院下载并亲笔签署正式表格，将扫描件的 PDF 路径填入 declaration-pdf。\par}}%
+  \hb@scanorsheet{ai-disclosure-pdf}{%
+    \hebutdeclarationheading{河北工业大学研究生AI工具使用情况报备表}%
+    \noindent 此页为排版占位。请填写研究生院通知附件 6，由研究生和导师签字后，
+    将报备表 PDF 路径填入 ai-disclosure-pdf。\par}%
   \hb@scanorsheet{decision-pdf}{%
     \hebutdeclarationheading{学位论文答辩委员会决议书}%
     \noindent 此页为编译示例。归档时在 decision-pdf 填入正式扫描件路径。\par}%
