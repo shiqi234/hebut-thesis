@@ -78,13 +78,16 @@
 
 \begin{figure}[htbp]
   \centering
-  % 可将下方示意图替换为 \includegraphics[width=.8\linewidth]{figures/workflow.pdf}。
-  {\zihao{5}
-    \fbox{\strut 原始记录}\quad\(\longrightarrow\)\quad
-    \fbox{\strut 数据核对}\quad\(\longrightarrow\)\quad
-    \fbox{\strut 结果汇总}\par
-  }
-  \hebutcaption[试验数据处理流程]{试验数据处理流程}{Workflow for processing experimental data}
+  % 正式插图可直接在矢量图的各分图左上角标注 (a)、(b)、(c)。
+  \fbox{\parbox[c][12mm][s]{.20\linewidth}{(a)\par\vfill\centering 原始记录\vfill}}
+  \quad\(\longrightarrow\)\quad
+  \fbox{\parbox[c][12mm][s]{.20\linewidth}{(b)\par\vfill\centering 数据核对\vfill}}
+  \quad\(\longrightarrow\)\quad
+  \fbox{\parbox[c][12mm][s]{.20\linewidth}{(c)\par\vfill\centering 结果汇总\vfill}}
+  \par
+  \hebutpanelcaption{试验数据处理流程}
+    {原始记录, 数据核对, 结果汇总}
+    {Raw records, Data checks, Summary of results}
   \label{fig:workflow}
 \end{figure}
 

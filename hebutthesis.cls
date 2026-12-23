@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}[2021-06-01]
-\ProvidesClass{hebutthesis}[2026/12/22 v1.1.0 Hebei University of Technology thesis]
+\ProvidesClass{hebutthesis}[2026/12/23 v1.2.0 Hebei University of Technology thesis]
 \RequirePackage{iftex}
 \RequireXeTeX
 
@@ -179,7 +179,7 @@
     \int_step_inline:nn {\XeTeXpdfpagecount "#1"}
       {
         \includepdf[pages={##1},pagecommand={\thispagestyle{empty}}]{#1}
-        \hb@singleback
+        \hb@blankpage
       }
   }
 \ExplSyntaxOff
@@ -198,10 +198,6 @@
   \let\@oddhead\@empty\let\@evenhead\@empty
   \hb@setfolios{\thepage}%
 }
-\newcommand\ps@hebutblank{%
-  \let\@oddhead\@empty\let\@evenhead\@empty
-  \hb@setfolios{-\thepage-}%
-}
 \fancypagestyle{hebuthead}{%
   \fancyhf{}%
   \fancyhead[CO]{\hb@foliofont\songti\hb@schoolheading}%
@@ -214,17 +210,15 @@
 }
 \newcommand\ps@hebutbody{\ps@hebuthead\hb@setfolios{-\thepage-}}
 \let\ps@plain\ps@hebutbody
-\newif\ifhb@body
+% Binding blanks advance the page counter without printing a header or footer.
+\newcommand\hb@blankpage{\null\thispagestyle{empty}\clearpage}
 \renewcommand\cleardoublepage{%
   \clearpage
-  \ifodd\c@page\else
-    \hbox{}\thispagestyle{\ifhb@body hebutblank\else hebutfront\fi}\newpage
-  \fi
+  \ifodd\c@page\else\hb@blankpage\fi
 }
 \let\hb@bookmainmatter\mainmatter
 \renewcommand\mainmatter{%
   \hb@bookmainmatter
-  \hb@bodytrue
   \pagestyle{hebutbody}%
   \ctexset{chapter/pagestyle=hebutbody}%
 }
@@ -238,8 +232,7 @@
     }%
   }}%
 }
-\newcommand\hb@singleback{\hbox{}\thispagestyle{empty}\clearpage}
-\newcommand\hb@endsheet{\hbox{}\thispagestyle{empty}\clearpage\hb@singleback}
+\newcommand\hb@endsheet{\hbox{}\thispagestyle{empty}\clearpage\hb@blankpage}
 
 \newcommand\hb@covervalue[4]{%
   \AddToShipoutPictureFG*{\AtPageUpperLeft{%
@@ -481,6 +474,81 @@
     \hb@englishcaption{Figure \thefigure\hspace{\ccwd}#3}\vspace{6bp}%
   \fi
 }
+
+% Expand just the panel formatting before passing the titles to \caption.
+\ExplSyntaxOn
+\seq_new:N \l__hebut_panels_cn_seq
+\seq_new:N \l__hebut_panels_en_seq
+\tl_new:N \l__hebut_panels_cn_tl
+\tl_new:N \l__hebut_panels_en_tl
+\msg_new:nnn { hebutthesis } { panels-outside-figure }
+  { Use~\token_to_str:N \hebutpanelcaption~inside~a~figure~environment. }
+\msg_new:nnn { hebutthesis } { panel-list-title }
+  { Supply~a~nonempty~short~title~for~the~list~of~figures. }
+\msg_new:nnn { hebutthesis } { panel-count }
+  { Supply~at~least~two~panel~names,~with~the~same~number~in~Chinese~and~English. }
+\msg_new:nnn { hebutthesis } { empty-panel }
+  { Panel~names~must~not~be~empty. }
+
+\cs_new_protected:Npn \__hebut_print_panel_caption:nnn #1#2#3
+  { \hebutcaption[#1]{#2}{#3} }
+\cs_generate_variant:Nn \__hebut_print_panel_caption:nnn { nVV }
+
+\cs_new_protected:Npn \__hebut_format_panel_caption:n #1
+  {
+    \tl_clear:N \l__hebut_panels_cn_tl
+    \tl_clear:N \l__hebut_panels_en_tl
+    \seq_map_indexed_inline:Nn \l__hebut_panels_cn_seq
+      {
+        \tl_put_right:Nx \l__hebut_panels_cn_tl
+          {
+            \int_compare:nNnT {##1} > {1} {；}
+            （\int_to_alph:n {##1}）\exp_not:n {##2}
+          }
+      }
+    \seq_map_indexed_inline:Nn \l__hebut_panels_en_seq
+      {
+        \tl_put_right:Nx \l__hebut_panels_en_tl
+          {
+            \int_compare:nNnT {##1} > {1} {;~}
+            (\int_to_alph:n {##1})~\exp_not:n {##2}
+          }
+      }
+    \__hebut_print_panel_caption:nVV
+      {#1} \l__hebut_panels_cn_tl \l__hebut_panels_en_tl
+  }
+
+\NewDocumentCommand \hebutpanelcaption { m m m }
+  {
+    \str_if_eq:eeTF { \cs_if_exist_use:N \@captype } {figure}
+      {
+        \tl_if_blank:nTF {#1}
+          { \msg_error:nn { hebutthesis } { panel-list-title } }
+          {
+            \seq_set_split:Nnn \l__hebut_panels_cn_seq {,} {#2}
+            \seq_set_split:Nnn \l__hebut_panels_en_seq {,} {#3}
+            \bool_lazy_or:nnTF
+              { \int_compare_p:n { \seq_count:N \l__hebut_panels_cn_seq < 2 } }
+              {
+                \int_compare_p:n
+                  { \seq_count:N \l__hebut_panels_cn_seq != \seq_count:N \l__hebut_panels_en_seq }
+              }
+              { \msg_error:nn { hebutthesis } { panel-count } }
+              {
+                \seq_if_in:NnTF \l__hebut_panels_cn_seq {}
+                  { \msg_error:nn { hebutthesis } { empty-panel } }
+                  {
+                    \seq_if_in:NnTF \l__hebut_panels_en_seq {}
+                      { \msg_error:nn { hebutthesis } { empty-panel } }
+                      { \__hebut_format_panel_caption:n {#1} }
+                  }
+              }
+          }
+      }
+      { \msg_error:nn { hebutthesis } { panels-outside-figure } }
+  }
+\ExplSyntaxOff
+
 \def\hb@table{table}
 \NewDocumentCommand\hebutcontinuedcaption{m m}{%
   \ContinuedFloat
